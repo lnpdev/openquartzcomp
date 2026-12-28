@@ -1,0 +1,24 @@
+#!/bin/sh
+# Started by the login manager. Runs the compositor and cleans up after it.
+
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+    exec dbus-run-session "$0" "$@"
+fi
+
+logs="${XDG_STATE_HOME:-$HOME/.local/state}/openquartzcomp"
+mkdir -p "$logs"
+[ -f "$logs/session.log" ] && mv -f "$logs/session.log" "$logs/session.log.old"
+
+unset WAYLAND_DISPLAY DISPLAY
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=openquartzcomp
+export XDG_SESSION_DESKTOP=openquartzcomp
+
+/usr/local/bin/openquartzcomp --session "$@" >"$logs/session.log" 2>&1
+status=$?
+
+# Services outlive the compositor, do not leave them looking for it.
+systemctl --user stop openquartzcomp-session.target 2>/dev/null
+systemctl --user unset-environment \
+    WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null
+exit $status

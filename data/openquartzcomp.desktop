@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=openquartzcomp
+Comment=Wayland desktop with a macOS workflow
+Exec=/usr/local/bin/openquartzcomp-session
+TryExec=/usr/local/bin/openquartzcomp
+Icon=openquartzcomp
+Type=Application
+DesktopNames=openquartzcomp
