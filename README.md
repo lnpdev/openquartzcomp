@@ -146,6 +146,10 @@ in System Settings. These are only in the file, and read at startup:
 | `apps.rs`, `wallpaper.rs` | Desktop entries, icons, wallpapers |
 | `data/`, `install.sh` | Login session files and installer |
 
+## License
+
+GPL-3.0, see `LICENSE`.
+
 ## Credits
 
 Symbols come from [Phosphor Icons](https://phosphoricons.com), MIT License, see
